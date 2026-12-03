@@ -246,6 +246,13 @@ func (r *hostV2ConfigResource) Schema(_ context.Context, _ resource.SchemaReques
 									Optional:            true,
 									MarkdownDescription: "Associate the hosting terminator with the specified identity. '$tunneler_id.name' resolves to the name of the hosting tunneler's identity. '$tunneler_id.tag[tagName]' resolves to the value of the 'tagName' tag on the hosting tunneler's identity.",
 								},
+								"listen_identity_type": schema.StringAttribute{
+									Optional:            true,
+									MarkdownDescription: "Specifies how the hosting tunneler transforms the value of 'identity' before binding. 'dns' lowercases the effective listen identity, so dialing tunnelers that obtained the identity from a DNS query can find the terminator regardless of case. Requires an OpenZiti controller version 2.0.9 or above.",
+									Validators: []validator.String{
+										stringvalidator.OneOf("dns"),
+									},
+								},
 								"max_connections": schema.Int32Attribute{
 									Optional: true,
 									//Computed: true,

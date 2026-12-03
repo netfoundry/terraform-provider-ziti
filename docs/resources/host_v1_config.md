@@ -73,8 +73,10 @@ resource "ziti_host_v1_config" "test_host" {
     }
   ]
   listen_options = {
-    connect_timeout = "10s"
-    precedence      = "default"
+    connect_timeout      = "10s"
+    precedence           = "default"
+    identity             = "my-tunneler-identity"
+    listen_identity_type = "dns"
   }
   allowed_port_ranges = [
     {
@@ -178,6 +180,7 @@ Optional:
 - `connect_timeout_seconds` (Number) Timeout in seconds when making outbound connections. NOTE: upstream host.v1 uses connectTimeout in preference when BOTH are set.
 - `cost` (Number)
 - `identity` (String) Associate the hosting terminator with the specified identity. '$tunneler_id.name' resolves to the name of the hosting tunneler's identity. '$tunneler_id.tag[tagName]' resolves to the value of the 'tagName' tag on the hosting tunneler's identity.
+- `listen_identity_type` (String) Specifies how the hosting tunneler transforms the value of 'identity' before binding. 'dns' lowercases the effective listen identity, so dialing tunnelers that obtained the identity from a DNS query can find the terminator regardless of case. Requires an OpenZiti controller version 2.0.9 or above.
 - `max_connections` (Number)
 - `precedence` (String)
 

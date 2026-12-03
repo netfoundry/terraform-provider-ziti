@@ -166,6 +166,9 @@ func (r *hostV1ConfigDataSource) Schema(_ context.Context, _ datasource.SchemaRe
 					"identity": schema.StringAttribute{
 						Computed: true,
 					},
+					"listen_identity_type": schema.StringAttribute{
+						Computed: true,
+					},
 					"max_connections": schema.Int32Attribute{
 						Computed: true,
 					},

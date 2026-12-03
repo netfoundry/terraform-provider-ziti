@@ -57,6 +57,7 @@ var ListenOptionsModel = types.ObjectType{
 		"connect_timeout_seconds":  types.Int32Type,
 		"cost":                     types.Int32Type,
 		"identity":                 types.StringType,
+		"listen_identity_type":     types.StringType,
 		"max_connections":          types.Int32Type,
 		"precedence":               types.StringType,
 	},
@@ -280,6 +281,13 @@ func (r *hostV1ConfigResource) Schema(_ context.Context, _ resource.SchemaReques
 						Optional:            true,
 						MarkdownDescription: "Associate the hosting terminator with the specified identity. '$tunneler_id.name' resolves to the name of the hosting tunneler's identity. '$tunneler_id.tag[tagName]' resolves to the value of the 'tagName' tag on the hosting tunneler's identity.",
 					},
+					"listen_identity_type": schema.StringAttribute{
+						Optional:            true,
+						MarkdownDescription: "Specifies how the hosting tunneler transforms the value of 'identity' before binding. 'dns' lowercases the effective listen identity, so dialing tunnelers that obtained the identity from a DNS query can find the terminator regardless of case. Requires an OpenZiti controller version 2.0.9 or above.",
+						Validators: []validator.String{
+							stringvalidator.OneOf("dns"),
+						},
+					},
 					"max_connections": schema.Int32Attribute{
 						Optional: true,
 						Computed: true,
@@ -479,6 +487,7 @@ type ListenOptionsDTO struct {
 	ConnectTimeoutSeconds *int32  `json:"connectTimeoutSeconds,omitempty"`
 	Cost                  *int32  `json:"cost,omitempty"`
 	Identity              *string `json:"identity,omitempty"`
+	ListenIdentityType    *string `json:"listenIdentityType,omitempty"`
 	MaxConnections        *int32  `json:"maxConnections,omitempty"`
 	Precedence            *string `json:"precedence,omitempty"`
 }

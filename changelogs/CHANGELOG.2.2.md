@@ -1,3 +1,11 @@
+# v2.2.2
+
+## What's New
+
+* Added `listen_identity_type` as an optional attribute of `listen_options` in `ziti_host_v1_config` and `ziti_host_v2_config` (resources and data sources), matching the upstream `host.v1`/`host.v2` `listenOptions.listenIdentityType` schema field.
+    * Only `"dns"` is currently a valid value. Requires an OpenZiti controller version **2.0.9 or above**; older controllers will reject it with a `COULD_NOT_VALIDATE` error, so leave it unset unless your controller is on a supported version.
+
+
 # v2.2.1
 
 ## What's New
