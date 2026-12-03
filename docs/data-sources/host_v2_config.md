@@ -111,6 +111,7 @@ Read-Only:
 - `connect_timeout_seconds` (Number)
 - `cost` (Number)
 - `identity` (String)
+- `listen_identity_type` (String)
 - `max_connections` (Number)
 - `precedence` (String)
 
