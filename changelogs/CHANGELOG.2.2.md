@@ -1,3 +1,11 @@
+# v2.2.3
+
+## What's New
+
+* Added `allowed_source_addresses` as an optional attribute of `ziti_intercept_v1_config` (resource and data source), matching the upstream `intercept.v1` `allowedSourceAddresses` schema field.
+    * White list of source IPs/CIDRs that can be intercepted. Hosting tunnelers establish local routes for the specified source addresses so binding will succeed. All IPs can be intercepted if this is not set.
+
+
 # v2.2.2
 
 ## What's New

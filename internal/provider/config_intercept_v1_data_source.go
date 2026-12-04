@@ -49,15 +49,16 @@ func (r *interceptV1ConfigDataSource) Metadata(_ context.Context, req datasource
 
 // interceptV1ConfigDataSourceModel maps the datasource schema data.
 type interceptV1ConfigDataSourceModel struct {
-	ID           types.String `tfsdk:"id"`
-	Name         types.String `tfsdk:"name"`
-	Addresses    types.List   `tfsdk:"addresses"`
-	DialOptions  types.Object `tfsdk:"dial_options"`
-	PortRanges   types.List   `tfsdk:"port_ranges"`
-	Protocols    types.List   `tfsdk:"protocols"`
-	SourceIP     types.String `tfsdk:"source_ip"`
-	ConfigTypeId types.String `tfsdk:"config_type_id"`
-	Tags         types.Map    `tfsdk:"tags"`
+	ID                     types.String `tfsdk:"id"`
+	Name                   types.String `tfsdk:"name"`
+	Addresses              types.List   `tfsdk:"addresses"`
+	AllowedSourceAddresses types.List   `tfsdk:"allowed_source_addresses"`
+	DialOptions            types.Object `tfsdk:"dial_options"`
+	PortRanges             types.List   `tfsdk:"port_ranges"`
+	Protocols              types.List   `tfsdk:"protocols"`
+	SourceIP               types.String `tfsdk:"source_ip"`
+	ConfigTypeId           types.String `tfsdk:"config_type_id"`
+	Tags                   types.Map    `tfsdk:"tags"`
 }
 
 // Schema defines the schema for the datasource.
@@ -79,6 +80,11 @@ func (r *interceptV1ConfigDataSource) Schema(_ context.Context, _ datasource.Sch
 				ElementType:         types.StringType,
 				Computed:            true,
 				MarkdownDescription: "Target host config address",
+			},
+			"allowed_source_addresses": schema.ListAttribute{
+				ElementType:         types.StringType,
+				Computed:            true,
+				MarkdownDescription: "White list of source ips/cidrs that can be intercepted. All ips can be intercepted if this is not set.",
 			},
 			"dial_options": schema.SingleNestedAttribute{
 				Computed: true,
@@ -130,12 +136,13 @@ func (r *interceptV1ConfigDataSource) Schema(_ context.Context, _ datasource.Sch
 
 func resourceModelToDataSourceModel(resourceModel interceptV1ConfigResourceModel) interceptV1ConfigDataSourceModel {
 	dataSourceModel := interceptV1ConfigDataSourceModel{
-		Name:        resourceModel.Name,
-		Addresses:   resourceModel.Addresses,
-		DialOptions: resourceModel.DialOptions,
-		PortRanges:  resourceModel.PortRanges,
-		Protocols:   resourceModel.Protocols,
-		SourceIP:    resourceModel.SourceIP,
+		Name:                   resourceModel.Name,
+		Addresses:              resourceModel.Addresses,
+		AllowedSourceAddresses: resourceModel.AllowedSourceAddresses,
+		DialOptions:            resourceModel.DialOptions,
+		PortRanges:             resourceModel.PortRanges,
+		Protocols:              resourceModel.Protocols,
+		SourceIP:               resourceModel.SourceIP,
 	}
 	return dataSourceModel
 

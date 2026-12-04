@@ -88,16 +88,17 @@ func (r *interceptV1ConfigResource) Metadata(_ context.Context, req resource.Met
 
 // interceptV1ConfigResourceModel maps the resource schema data.
 type interceptV1ConfigResourceModel struct {
-	ID           types.String `tfsdk:"id"`
-	Name         types.String `tfsdk:"name"`
-	Addresses    types.List   `tfsdk:"addresses"`
-	DialOptions  types.Object `tfsdk:"dial_options"`
-	PortRanges   types.List   `tfsdk:"port_ranges"`
-	Protocols    types.List   `tfsdk:"protocols"`
-	SourceIP     types.String `tfsdk:"source_ip"`
-	ConfigTypeId types.String `tfsdk:"config_type_id"`
-	Tags         types.Map    `tfsdk:"tags"`
-	LastUpdated  types.String `tfsdk:"last_updated"`
+	ID                     types.String `tfsdk:"id"`
+	Name                   types.String `tfsdk:"name"`
+	Addresses              types.List   `tfsdk:"addresses"`
+	AllowedSourceAddresses types.List   `tfsdk:"allowed_source_addresses"`
+	DialOptions            types.Object `tfsdk:"dial_options"`
+	PortRanges             types.List   `tfsdk:"port_ranges"`
+	Protocols              types.List   `tfsdk:"protocols"`
+	SourceIP               types.String `tfsdk:"source_ip"`
+	ConfigTypeId           types.String `tfsdk:"config_type_id"`
+	Tags                   types.Map    `tfsdk:"tags"`
+	LastUpdated            types.String `tfsdk:"last_updated"`
 }
 
 // Schema defines the schema for the resource.
@@ -124,6 +125,13 @@ func (r *interceptV1ConfigResource) Schema(_ context.Context, _ resource.SchemaR
 				ElementType:         types.StringType,
 				Required:            true,
 				MarkdownDescription: "Target host config address",
+			},
+			"allowed_source_addresses": schema.ListAttribute{
+				ElementType:         types.StringType,
+				Optional:            true,
+				Computed:            true,
+				Default:             listdefault.StaticValue(types.ListNull(types.StringType)),
+				MarkdownDescription: "White list of source ips/cidrs that can be intercepted. All ips can be intercepted if this is not set.",
 			},
 			"dial_options": schema.SingleNestedAttribute{
 				Optional: true,
@@ -204,11 +212,12 @@ type DialOptionsDTO struct {
 }
 
 type InterceptConfigDTO struct {
-	Addresses   *[]string         `json:"addresses,omitempty"`
-	DialOptions *DialOptionsDTO   `json:"dialOptions,omitempty"`
-	PortRanges  *[]ConfigPortsDTO `json:"portRanges,omitempty"`
-	Protocols   *[]string         `json:"protocols,omitempty"`
-	SourceIP    *string           `json:"sourceIp,omitempty"`
+	Addresses              *[]string         `json:"addresses,omitempty"`
+	AllowedSourceAddresses *[]string         `json:"allowedSourceAddresses,omitempty"`
+	DialOptions            *DialOptionsDTO   `json:"dialOptions,omitempty"`
+	PortRanges             *[]ConfigPortsDTO `json:"portRanges,omitempty"`
+	Protocols              *[]string         `json:"protocols,omitempty"`
+	SourceIP               *string           `json:"sourceIp,omitempty"`
 }
 
 func AttributesToDialOptionsStruct(ctx context.Context, attr map[string]attr.Value) DialOptionsDTO {
@@ -223,9 +232,10 @@ func AttributesToDialOptionsStruct(ctx context.Context, attr map[string]attr.Val
 func (dto *InterceptConfigDTO) ConvertToZitiResourceModel(ctx context.Context) interceptV1ConfigResourceModel {
 
 	res := interceptV1ConfigResourceModel{
-		Addresses: convertStringList(ctx, dto.Addresses, types.StringType),
-		Protocols: convertStringList(ctx, dto.Protocols, types.StringType),
-		SourceIP:  types.StringPointerValue(dto.SourceIP),
+		Addresses:              convertStringList(ctx, dto.Addresses, types.StringType),
+		AllowedSourceAddresses: convertStringList(ctx, dto.AllowedSourceAddresses, types.StringType),
+		Protocols:              convertStringList(ctx, dto.Protocols, types.StringType),
+		SourceIP:               types.StringPointerValue(dto.SourceIP),
 	}
 
 	if dto.PortRanges != nil {
@@ -266,10 +276,11 @@ func (r *interceptV1ConfigResourceModel) ToInterceptConfigDTO(ctx context.Contex
 	dialOptions := AttributesToDialOptionsStruct(ctx, r.DialOptions.Attributes())
 
 	interceptConfigDto := InterceptConfigDTO{
-		Addresses:   ElementsToStringArray(r.Addresses.Elements()),
-		DialOptions: &dialOptions,
-		Protocols:   ElementsToStringArray(r.Protocols.Elements()),
-		SourceIP:    r.SourceIP.ValueStringPointer(),
+		Addresses:              ElementsToStringArray(r.Addresses.Elements()),
+		AllowedSourceAddresses: ElementsToStringArray(r.AllowedSourceAddresses.Elements()),
+		DialOptions:            &dialOptions,
+		Protocols:              ElementsToStringArray(r.Protocols.Elements()),
+		SourceIP:               r.SourceIP.ValueStringPointer(),
 	}
 
 	if len(r.PortRanges.Elements()) > 0 {
