@@ -1,6 +1,7 @@
 resource "ziti_intercept_v1_config" "test_intercept_v1_config" {
-  name      = "test.intercept.v1"
-  addresses = ["test.com"]
+  name                     = "test.intercept.v1"
+  addresses                = ["test.com"]
+  allowed_source_addresses = ["192.168.1.0/24", "10.0.0.1"]
   dial_options = {
     "connect_timeout_seconds" = "10"
     "identity"                = "test"

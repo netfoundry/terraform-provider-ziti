@@ -13,8 +13,9 @@ Ziti intercept v1 config Resource
 
 ```terraform
 resource "ziti_intercept_v1_config" "test_intercept_v1_config" {
-  name      = "test.intercept.v1"
-  addresses = ["test.com"]
+  name                     = "test.intercept.v1"
+  addresses                = ["test.com"]
+  allowed_source_addresses = ["192.168.1.0/24", "10.0.0.1"]
   dial_options = {
     "connect_timeout_seconds" = "10"
     "identity"                = "test"
@@ -41,6 +42,7 @@ resource "ziti_intercept_v1_config" "test_intercept_v1_config" {
 
 ### Optional
 
+- `allowed_source_addresses` (List of String) White list of source ips/cidrs that can be intercepted. All ips can be intercepted if this is not set.
 - `config_type_id` (String) The Id of a config-type
 - `dial_options` (Attributes) Dial Options. (see [below for nested schema](#nestedatt--dial_options))
 - `port_ranges` (Attributes List) Ports that can be forwarded. (see [below for nested schema](#nestedatt--port_ranges))

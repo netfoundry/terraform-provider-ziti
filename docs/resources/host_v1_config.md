@@ -73,9 +73,10 @@ resource "ziti_host_v1_config" "test_host" {
     }
   ]
   listen_options = {
-    connect_timeout      = "10s"
-    precedence           = "default"
-    identity             = "my-tunneler-identity"
+    connect_timeout = "10s"
+    precedence      = "default"
+    identity        = "my-tunneler-identity"
+    # listen_identity_type requires an OpenZiti controller version 2.0.9 or above
     listen_identity_type = "dns"
   }
   allowed_port_ranges = [

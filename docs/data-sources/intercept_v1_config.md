@@ -32,6 +32,7 @@ output "ziti_intercept_config" {
 ### Read-Only
 
 - `addresses` (List of String) Target host config address
+- `allowed_source_addresses` (List of String) White list of source ips/cidrs that can be intercepted. All ips can be intercepted if this is not set.
 - `config_type_id` (String) The Id of a config-type
 - `dial_options` (Attributes) Dial Options. (see [below for nested schema](#nestedatt--dial_options))
 - `port_ranges` (Attributes List) Ports that can be forwarded. (see [below for nested schema](#nestedatt--port_ranges))
