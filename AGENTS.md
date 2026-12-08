@@ -143,7 +143,7 @@ is for Read to build a `newState` from the API response, then selectively copy v
 
 Follow this pattern for any new attribute whose API representation differs from "unset".
 
-### `utilities.go`
+### `common.go`
 
 Reflection-heavy helpers that translate between Terraform's `types.*` values and `rest_model`
 structs / generic JSON maps. Prefer these over hand-rolled reflection:
