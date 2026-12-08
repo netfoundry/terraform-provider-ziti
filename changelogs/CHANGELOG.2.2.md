@@ -5,6 +5,8 @@
 * Added `allowed_source_addresses` as an optional attribute of `ziti_intercept_v1_config` (resource and data source), matching the upstream `intercept.v1` `allowedSourceAddresses` schema field.
     * White list of source IPs/CIDRs that can be intercepted. Hosting tunnelers establish local routes for the specified source addresses so binding will succeed. All IPs can be intercepted if this is not set.
 
+* Added `ziti_l2_intercept_v1_config` resource and data source for the controller's built-in `l2.intercept.v1` config type.
+    * `l2.intercept.v1` intercepts Ethernet frames for a Layer 2 service, forwarding only frames whose EtherType is in the required `eth_types` list (e.g. `0x0800` for IPv4, `0x0806` for ARP, `0x86DD` for IPv6); frames with any other EtherType are dropped. An optional `dial_options` block (`identity`, `connect_timeout_seconds`) controls how the hosting tunneler dials a terminator, mirroring `ziti_intercept_v1_config`'s `dial_options`.
 
 # v2.2.2
 
