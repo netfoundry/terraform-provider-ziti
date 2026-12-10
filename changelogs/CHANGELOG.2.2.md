@@ -8,6 +8,9 @@
 * Added `ziti_l2_intercept_v1_config` resource and data source for the controller's built-in `l2.intercept.v1` config type.
     * `l2.intercept.v1` intercepts Ethernet frames for a Layer 2 service, forwarding only frames whose EtherType is in the required `eth_types` list (e.g. `0x0800` for IPv4, `0x0806` for ARP, `0x86DD` for IPv6); frames with any other EtherType are dropped. An optional `dial_options` block (`identity`, `connect_timeout_seconds`) controls how the hosting tunneler dials a terminator, mirroring `ziti_intercept_v1_config`'s `dial_options`.
 
+* Added `ziti_l2_host_v1_config` resource and data source for the controller's built-in `l2.host.v1` config type.
+    * `l2.host.v1` describes the Layer 2 destination for a Layer 2 service, bridging the configured `bridge_ifs` network interfaces with the tunneler's tap interface. An optional `listen_options` block (`identity`, `listen_identity_type`, `bind_using_edge_identity`, `cost`, `precedence`, `connect_timeout`/`connect_timeout_seconds`, `max_connections`) mirrors the `listen_options` already supported by `ziti_host_v1_config`/`ziti_host_v2_config`.
+
 # v2.2.2
 
 ## What's New
