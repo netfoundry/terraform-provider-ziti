@@ -8,3 +8,6 @@ Thumbs.db
 
 # Release artifacts
 dist
+
+# Local agent tooling
+.claude/
