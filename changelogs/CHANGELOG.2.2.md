@@ -11,6 +11,9 @@
 * Added `ziti_l2_host_v1_config` resource and data source for the controller's built-in `l2.host.v1` config type.
     * `l2.host.v1` describes the Layer 2 destination for a Layer 2 service, bridging the configured `bridge_ifs` network interfaces with the tunneler's tap interface. An optional `listen_options` block (`identity`, `listen_identity_type`, `bind_using_edge_identity`, `cost`, `precedence`, `connect_timeout`/`connect_timeout_seconds`, `max_connections`) mirrors the `listen_options` already supported by `ziti_host_v1_config`/`ziti_host_v2_config`.
 
+* Added `ziti_host_interfaces_v1_config` resource and data source for the controller's built-in `host-interfaces.v1` config type.
+    * `host-interfaces.v1` names the network interfaces a tunneler should bind to when hosting a service, the hosting-side counterpart to `ziti_interfaces_v1_config`'s `interfaces.v1`.
+
 # v2.2.2
 
 ## What's New
