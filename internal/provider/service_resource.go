@@ -108,7 +108,7 @@ func (r *serviceResource) Schema(_ context.Context, _ resource.SchemaRequest, re
 				Computed: true,
 				Default:  stringdefault.StaticString("smartrouting"),
 				Validators: []validator.String{
-					stringvalidator.OneOf("smartrouting", "weighted", "random", "ha"),
+					stringvalidator.OneOf("smartrouting", "weighted", "random", "sticky"),
 				},
 				MarkdownDescription: "Type of Terminator Strategy",
 			},
