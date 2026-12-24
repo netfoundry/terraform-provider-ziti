@@ -14,6 +14,9 @@
 * Added `ziti_host_interfaces_v1_config` resource and data source for the controller's built-in `host-interfaces.v1` config type.
     * `host-interfaces.v1` names the network interfaces a tunneler should bind to when hosting a service, the hosting-side counterpart to `ziti_interfaces_v1_config`'s `interfaces.v1`.
 
+* Fixed `ziti_service`'s `terminator_strategy` validator, which allowed the non-existent `"ha"` value and rejected the real, built-in `"sticky"` strategy.
+    * The OpenZiti controller only registers four terminator strategies: `smartrouting`, `random`, `weighted`, and `sticky`. `"sticky"` is now accepted, and `"ha"` is no longer accepted.
+
 # v2.2.2
 
 ## What's New
